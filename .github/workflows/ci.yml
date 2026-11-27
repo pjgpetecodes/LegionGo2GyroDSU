@@ -1,8 +1,8 @@
-name: Pull Request & CI Verification
+﻿name: Pull Request & CI Verification
 
 on:
   pull_request:
-    branches: [ main, master, dev ]
+    branches: [ main, dev ]
   push:
     branches:
       - 'feat/**'
