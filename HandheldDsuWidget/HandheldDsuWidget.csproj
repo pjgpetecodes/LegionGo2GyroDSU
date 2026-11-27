@@ -7,9 +7,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>HandheldDsuWidget</RootNamespace>
-    <AssemblyName>HandheldGyroDSU</AssemblyName>
-    <Product>HandheldGyroDSU</Product>
-    <Title>HandheldGyroDSU</Title>
+    <AssemblyName>LegionGo2GyroDSU</AssemblyName>
+    <Product>LegionGo2GyroDSU</Product>
+    <Title>LegionGo2GyroDSU</Title>
     <Version>2.0.0</Version>
     <Description>Minimal Cemuhook DSU motion server for the Lenovo Legion Go 2.</Description>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>

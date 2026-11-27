@@ -1,4 +1,8 @@
-# Legion Go 2 DSU Server
+# LegionGo2GyroDSU
+
+> **Credit:** This project is a fork of [brktlhylmz/HandheldGyroDSU](https://github.com/brktlhylmz/HandheldGyroDSU) by Burak Talha Yilmaz, which provides the original DSU server, sensor engine and companion app. This fork strips it back to a minimal Legion Go 2 only server. Many thanks to the original author. Licensed under GPL-3.0, as is the original.
+
+## Legion Go 2 DSU Server
 
 A minimal Cemuhook DSU (v1001) motion server for the **Lenovo Legion Go 2**. It reads the built-in gyroscope and accelerometer through the Windows sensor API and streams them over UDP (default port `26760`) to emulators such as Cemu, Yuzu/Sudachi/Citron, Ryujinx, Dolphin, Vita3K and PCSX2. No drivers are required.
 
@@ -11,8 +15,8 @@ The Legion Go 2 reports its sensors in the landscape frame, so the app applies o
 ## Build and run
 
 ```powershell
-dotnet build .\HandheldGyroDSU.sln -c Release
-.\HandheldDsuWidget\bin\Release\net10.0-windows10.0.19041.0\HandheldGyroDSU.exe
+dotnet build .\LegionGo2GyroDSU.sln -c Release
+.\HandheldDsuWidget\bin\Release\net10.0-windows10.0.19041.0\LegionGo2GyroDSU.exe
 ```
 
 Headless console server: `HandheldDsuServer.exe` (press `C` to calibrate, `Q` to quit). Protocol self-test: `HandheldDsuServer.exe --self-test`.
@@ -27,6 +31,10 @@ HandheldDsuServer.exe --probe guided     # beep-guided moves; ranks every gyro a
 
 Use it to verify or retune `Models/LegionGoMotionMapper.cs`.
 
-## License
+## Emulator setup
 
-See [LICENSE](LICENSE).
+Add a DSU motion source in your emulator pointing at `127.0.0.1`, port `26760` (Cemu: Input settings > Motion source > DSU). Start LegionGo2GyroDSU first, then calibrate once with the device still.
+
+## License and credits
+
+GPL-3.0, see [LICENSE](LICENSE). Forked from [brktlhylmz/HandheldGyroDSU](https://github.com/brktlhylmz/HandheldGyroDSU); original copyright remains with its author.

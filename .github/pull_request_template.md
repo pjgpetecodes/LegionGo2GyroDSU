@@ -13,5 +13,5 @@
 ## Checklist (per AGENTS.md Guidelines)
 - [ ] **100% English Codebase**: Code, comments, variables, XML docstrings, and commit messages are in English.
 - [ ] **Minimal scope**: The change keeps the app a simple Legion Go 2 DSU server (readouts + calibrate only).
-- [ ] **Build Verification**: `dotnet build .\HandheldGyroDSU.sln -c Release` completes with **0 Warning(s)** and **0 Error(s)**.
+- [ ] **Build Verification**: `dotnet build .\LegionGo2GyroDSU.sln -c Release` completes with **0 Warning(s)** and **0 Error(s)**.
 - [ ] **Tested on Target Hardware**: Verified on a physical handheld, motion controller, or simulated environment.

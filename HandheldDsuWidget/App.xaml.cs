@@ -13,8 +13,8 @@ namespace HandheldDsuWidget;
 
 public partial class App : Application
 {
-    private const string SingleInstanceMutexName = @"Local\HandheldGyroDsu_SingleInstanceMutex";
-    private const string ActivateWindowEventName = @"Local\HandheldGyroDsu_ActivateEvent";
+    private const string SingleInstanceMutexName = @"Local\LegionGo2GyroDsu_SingleInstanceMutex";
+    private const string ActivateWindowEventName = @"Local\LegionGo2GyroDsu_ActivateEvent";
 
     private Mutex? _instanceMutex;
     private EventWaitHandle? _activateEvent;

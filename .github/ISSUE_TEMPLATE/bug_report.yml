@@ -12,7 +12,7 @@ body:
     id: device
     attributes:
       label: Handheld / PC Device
-      description: Which handheld or Windows PC are you running HandheldGyroDSU on?
+      description: Which handheld or Windows PC are you running LegionGo2GyroDSU on?
       options:
         - ASUS ROG Ally / ROG Ally X
         - Lenovo Legion Go / Legion Go S
@@ -64,7 +64,7 @@ body:
       label: What happened?
       description: A clear and concise description of the bug and how to reproduce it.
       placeholder: |
-        1. Open HandheldGyroDSU...
+        1. Open LegionGo2GyroDSU...
         2. Launch emulator...
         3. Observe behavior...
     validations:

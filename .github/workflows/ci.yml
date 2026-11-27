@@ -1,4 +1,4 @@
-﻿name: Pull Request & CI Verification
+name: Pull Request & CI Verification
 
 on:
   pull_request:
@@ -27,10 +27,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore Dependencies
-        run: dotnet restore .\HandheldGyroDSU.sln
+        run: dotnet restore .\LegionGo2GyroDSU.sln
 
       - name: Build Solution (Release with WarnAsError)
-        run: dotnet build .\HandheldGyroDSU.sln -c Release --no-restore /warnaserror
+        run: dotnet build .\LegionGo2GyroDSU.sln -c Release --no-restore /warnaserror
 
       - name: Run Automated DSU Self-Test
         run: dotnet run --project .\HandheldDsuServer.csproj -c Release --no-build -- --self-test

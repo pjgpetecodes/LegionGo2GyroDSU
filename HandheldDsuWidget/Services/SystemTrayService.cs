@@ -84,7 +84,7 @@ public sealed class SystemTrayService : IDisposable
     public event EventHandler? TrayRightClicked;
     public event EventHandler? PowerResumed;
 
-    public void Initialize(Window window, string tooltip = "Handheld Gyro DSU (Click: Show/Hide)")
+    public void Initialize(Window window, string tooltip = "Legion Go 2 Gyro DSU (Click: Show/Hide)")
     {
         if (_isAdded)
             return;
