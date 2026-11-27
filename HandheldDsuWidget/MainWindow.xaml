@@ -45,6 +45,7 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Column="1" Text="X / Pitch" Style="{StaticResource Label}" HorizontalAlignment="Right" />
                 <TextBlock Grid.Column="2" Text="Y / Yaw" Style="{StaticResource Label}" HorizontalAlignment="Right" />
@@ -59,6 +60,11 @@
                 <TextBlock Grid.Row="2" Grid.Column="1" x:Name="GyroPitchText" Style="{StaticResource Value}" Margin="0,8,0,0" />
                 <TextBlock Grid.Row="2" Grid.Column="2" x:Name="GyroYawText" Style="{StaticResource Value}" Margin="0,8,0,0" />
                 <TextBlock Grid.Row="2" Grid.Column="3" x:Name="GyroRollText" Style="{StaticResource Value}" Margin="0,8,0,0" />
+
+                <TextBlock Grid.Row="3" Text="Rotation (deg)" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,8,12,0" />
+                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="AnglePitchText" Style="{StaticResource Value}" Margin="0,8,0,0" />
+                <TextBlock Grid.Row="3" Grid.Column="2" x:Name="AngleYawText" Style="{StaticResource Value}" Margin="0,8,0,0" />
+                <TextBlock Grid.Row="3" Grid.Column="3" x:Name="AngleRollText" Style="{StaticResource Value}" Margin="0,8,0,0" />
             </Grid>
         </Border>
 
@@ -84,6 +90,7 @@
         <StackPanel Grid.Row="3" VerticalAlignment="Top">
             <TextBlock TextWrapping="Wrap" Style="{StaticResource Label}"
                        Text="Hold the device still and press Calibrate to remove gyro drift. Calibration never changes the reported tilt, so the device can stay at any angle." />
+            <Button x:Name="ResetAnglesButton" Content="Reset rotation angles" Height="30" Margin="0,10,0,0" HorizontalAlignment="Left" Padding="12,0" Click="ResetAnglesButton_Click" />
             <CheckBox x:Name="StartWithWindowsCheck" Content="Start with Windows (minimized to tray)" Foreground="#E8EAF0"
                       Margin="0,14,0,0" Click="StartWithWindowsCheck_Click" />
         </StackPanel>

@@ -21,6 +21,9 @@ public partial class MainWindow : Window
     private readonly SystemTrayService _trayService = new();
     private readonly DispatcherTimer _uiTimer = new() { Interval = TimeSpan.FromMilliseconds(50) };
     private bool _exitRequested;
+    private readonly System.Diagnostics.Stopwatch _angleClock = System.Diagnostics.Stopwatch.StartNew();
+    private double _anglePitch, _angleYaw, _angleRoll;
+    private long _lastAngleTicks;
 
     public MainWindow()
     {
@@ -86,10 +89,25 @@ public partial class MainWindow : Window
 
     private void RefreshReadouts()
     {
+        MotionData m = _sensorService.GetProcessedMotionData();
+
+        // Integrate gyro rates into angles since the last reset; runs while hidden too so it stays continuous.
+        long now = _angleClock.ElapsedTicks;
+        double dt = _lastAngleTicks == 0 ? 0 : (now - _lastAngleTicks) / (double)System.Diagnostics.Stopwatch.Frequency;
+        _lastAngleTicks = now;
+        if (dt < 0.5)
+        {
+            _anglePitch += m.GyroPitch * dt;
+            _angleYaw += m.GyroYaw * dt;
+            _angleRoll += m.GyroRoll * dt;
+        }
+
         if (!IsVisible)
             return;
 
-        MotionData m = _sensorService.GetProcessedMotionData();
+        AnglePitchText.Text = _anglePitch.ToString("F1");
+        AngleYawText.Text = _angleYaw.ToString("F1");
+        AngleRollText.Text = _angleRoll.ToString("F1");
         AccXText.Text = m.AccX.ToString("F3");
         AccYText.Text = m.AccY.ToString("F3");
         AccZText.Text = m.AccZ.ToString("F3");
@@ -128,6 +146,8 @@ public partial class MainWindow : Window
             CalibrateButton.IsEnabled = true;
         }
     }
+
+    private void ResetAnglesButton_Click(object sender, RoutedEventArgs e) => _anglePitch = _angleYaw = _angleRoll = 0;
 
     private async void CalibrateButton_Click(object sender, RoutedEventArgs e) => await CalibrateAsync();
 
