@@ -62,7 +62,7 @@ jobs:
       - name: Build Solution (Release)
         run: dotnet build .\HandheldGyroDSU.sln -c Release --no-restore /warnaserror -p:Version=${{ steps.meta.outputs.version }} -p:InformationalVersion=${{ steps.meta.outputs.info_version }}
 
-      - name: Run Automated Cemuhook DSU v1001 & IPC Self-Test
+      - name: Run Automated Cemuhook DSU v1001 Self-Test
         run: dotnet run --project .\HandheldDsuServer.csproj -c Release --no-build -- --self-test
 
       - name: Package Portable ZIP, Lightweight EXE & Self-Contained Standalone EXE
@@ -72,7 +72,7 @@ jobs:
           $ver = "${{ steps.meta.outputs.version }}"
           $infoVer = "${{ steps.meta.outputs.info_version }}"
 
-          # 1. Portable ZIP Archive (~500 KB - transparent folder structure, Locales, README, LICENSE, install.ps1)
+          # 1. Portable ZIP Archive (~500 KB - transparent folder structure, README, LICENSE)
           $zipStageDir = "publish/portable/HandheldGyroDSU"
           New-Item -ItemType Directory -Path $zipStageDir -Force | Out-Null
 
@@ -86,7 +86,6 @@ jobs:
 
           Copy-Item .\README.md -Destination $zipStageDir -Force
           Copy-Item .\LICENSE -Destination $zipStageDir -Force
-          Copy-Item .\install.ps1 -Destination $zipStageDir -Force
 
           Compress-Archive -Path "$zipStageDir\*" -DestinationPath "publish/HandheldGyroDSU-win-x64.zip" -Force
 
