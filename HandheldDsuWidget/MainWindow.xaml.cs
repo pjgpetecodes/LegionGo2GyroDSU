@@ -165,7 +165,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosing(CancelEventArgs e)
     {
-        if (!_exitRequested && _settings.CloseToTray)
+        if (!_exitRequested)
         {
             e.Cancel = true;
             HideToTray();

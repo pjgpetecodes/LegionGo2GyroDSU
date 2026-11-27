@@ -11,7 +11,6 @@ public sealed class AppSettings
 {
     public int UdpPort { get; set; } = 26760;
     public bool StartWithWindows { get; set; }
-    public bool CloseToTray { get; set; } = true;
     public float BiasX { get; set; }
     public float BiasY { get; set; }
     public float BiasZ { get; set; }
